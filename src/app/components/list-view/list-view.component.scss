@@ -1,0 +1,23 @@
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: #212529;
+
+  th {
+    background: #f8f9fa; // Bootstrap table header background
+    font-weight: 500;
+    padding: 0.75rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+  }
+
+  td {
+    padding: 0.75rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+  }
+
+  tr:nth-child(even) td {
+    background: #f9f9f9; // subtle zebra striping
+  }
+}

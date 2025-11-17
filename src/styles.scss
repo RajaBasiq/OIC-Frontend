@@ -1,0 +1,106 @@
+/* Reset some default browser styles */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+/* Center the main container in the viewport and add padding */
+body {
+  align-items: center;
+  background-color: #f0f0f0;
+  box-sizing: border-box; 
+  width: 98%;
+  padding: 0 2%;
+}
+
+/* Define global variables for consistent styling */
+:root {
+  --border-color: #000;
+  --button-bg: #fff;
+  --button-border: #000;
+  --button-text: #000;
+}
+
+
+.app-oic-flow {
+  width: 90%;
+  max-width: 900px; /* Optional: Set a max-width for better appearance on large screens */
+  height: 100vh;
+  border: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Re-added shadow for better separation */
+  background-color: #fff;
+    box-sizing: border-box; /* This is the fix */
+
+}
+
+/* Updated Header Styling */
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-bottom: 2px solid var(--border-color);
+  height: 20%;
+  width: 100%;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 15px;
+}
+
+.company-name {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Updated Main Content Styling */
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Updated Footer Styling */
+.app-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 15px 20px;
+  border-top: 2px solid var(--border-color);
+  height: 10%;
+  width: 100%;
+}
+
+.app-footer button {
+  padding: 10px 20px;
+  margin-left: 15px;
+  font-size: 1rem;
+  border: 2px solid var(--button-border);
+  background-color: var(--button-bg);
+  cursor: pointer;
+}
+
+.app-footer .skip-btn {
+  margin-left: auto;
+  text-decoration: underline;
+  border: none;
+  background: none;
+  color: #007bff;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.app-footer .skip-btn:hover {
+  text-decoration: none;
+}

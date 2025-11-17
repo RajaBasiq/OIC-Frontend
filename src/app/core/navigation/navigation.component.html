@@ -1,0 +1,41 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" target="_blank" routerLink="/onboarding">OIC</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/students">Students</a>
+        </li>
+        <!-- Library Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="libraryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Library
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="libraryDropdown">
+            <li><a class="dropdown-item" routerLink="/libraries">Library List</a></li>
+            <li><a class="dropdown-item" routerLink="/library">Add Library</a></li>
+          </ul>
+        </li>
+        <!-- Hostel Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="hostelDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Hostel
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="hostelDropdown">
+            <li><a class="dropdown-item" routerLink="/hostels">Hostel List</a></li>
+            <li><a class="dropdown-item" routerLink="/hostel">Add Hostel</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" target="_blank" routerLink="/onboarding">On Boarding</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

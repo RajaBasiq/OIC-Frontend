@@ -1,0 +1,27 @@
+<p>library-info works!</p>
+<div class="container-fluid py-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title text-center mb-4">Select Libraries (Multiple Selection)</h5>
+      
+      <div class="list-group">
+        <button 
+          *ngFor="let library of libraries" 
+          type="button" 
+          class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+          [class.active]="selectedLibraries.includes(library.id)"
+          (click)="selectLibrary(library)">
+          <div>
+            <h6 class="mb-1">{{ library.name }}</h6>
+            <p class="mb-1 text-muted">{{ library.address }}</p>
+          </div>
+          <i class="bi bi-check-circle-fill" *ngIf="selectedLibraries.includes(library.id)"></i>
+        </button>
+      </div>
+      
+      <div class="d-grid gap-2 mt-4">
+        <button type="button" class="btn btn-outline-secondary" (click)="skipSelection()">Skip</button>
+      </div>
+    </div>
+  </div>
+</div>

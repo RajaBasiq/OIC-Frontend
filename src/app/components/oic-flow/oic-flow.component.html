@@ -1,0 +1,12 @@
+<app-header></app-header>
+<div class="main-content">
+  <ng-container #container></ng-container>
+</div>
+<app-footer 
+  [currentStep]="currentStep"
+  [maxSteps]="workflowSteps.length"
+  [isSkippable]="workflowSteps[currentStep]?.skippable??false"
+  (nextStep)="next()" 
+  (previousStep)="back()" 
+  (skip)="skip()">
+</app-footer>

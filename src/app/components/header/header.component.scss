@@ -1,0 +1,15 @@
+      .app-header {
+        top: 0;
+        left: 0;
+        width: 100%;
+        /* Custom styling for the primary background for better contrast */
+        background-color: #0d6efd !important; /* Bootstrap primary color */
+      }
+      .logo {
+        /* Styling for the logo text/icon */
+        color: #ffffff; 
+      }
+      .company-name {
+        /* Styling for the company name */
+        color: rgba(255, 255, 255, 0.85);
+      }

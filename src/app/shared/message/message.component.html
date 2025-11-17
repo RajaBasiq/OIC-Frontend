@@ -1,0 +1,6 @@
+<div *ngIf="visible" [ngClass]="messageClass" role="alert">
+  <span>{{ message }}</span>
+  <button type="button" class="close-btn" aria-label="Close" (click)="closeMessage()">
+    &times;
+  </button>
+</div>

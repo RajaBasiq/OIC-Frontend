@@ -1,0 +1,20 @@
+<table *ngIf="data && data.length" class="table">
+  <thead>
+    <tr>
+      <th *ngFor="let key of objectKeys(data[0])">{{ key }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of data">
+      <td *ngFor="let key of objectKeys(item)">
+        <ng-container *ngIf="key === linkColumn; else valueCell">
+          <a [href]="getLink(item['id'])">{{ item[key] }}</a>
+        </ng-container>
+        <ng-template #valueCell>{{ item[key] }}</ng-template>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<div *ngIf="!data || !data.length">
+  No data available.
+</div>

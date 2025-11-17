@@ -1,0 +1,49 @@
+<p>guardian-info works!</p>
+<form [formGroup]="guardianForm" class="row g-3">
+  <div class="col-md-4">
+    <label for="firstName" class="form-label">First Name</label>
+    <input id="firstName" type="text" formControlName="firstName" class="form-control"
+           [class.is-invalid]="guardianForm.get('firstName')?.invalid && guardianForm.get('firstName')?.touched">
+    <div *ngIf="guardianForm.get('firstName')?.invalid && guardianForm.get('firstName')?.touched" class="invalid-feedback">
+      First Name is required.
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <label for="lastName" class="form-label">Last Name</label>
+    <input id="lastName" type="text" formControlName="lastName" class="form-control"
+           [class.is-invalid]="guardianForm.get('lastName')?.invalid && guardianForm.get('lastName')?.touched">
+    <div *ngIf="guardianForm.get('lastName')?.invalid && guardianForm.get('lastName')?.touched" class="invalid-feedback">
+      Last Name is required.
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <label for="relationship" class="form-label">Relationship</label>
+    <input id="relationship" type="text" formControlName="relationship" class="form-control"
+           [class.is-invalid]="guardianForm.get('relationship')?.invalid && guardianForm.get('relationship')?.touched">
+    <div *ngIf="guardianForm.get('relationship')?.invalid && guardianForm.get('relationship')?.touched" class="invalid-feedback">
+      Relationship is required.
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <label for="email" class="form-label">Email</label>
+    <input id="email" type="email" formControlName="email" class="form-control"
+           [class.is-invalid]="guardianForm.get('email')?.invalid && guardianForm.get('email')?.touched">
+    <div *ngIf="guardianForm.get('email')?.invalid && guardianForm.get('email')?.touched" class="invalid-feedback">
+      <span *ngIf="guardianForm.get('email')?.errors?.['required']">Email is required.</span>
+      <span *ngIf="guardianForm.get('email')?.errors?.['email']">Enter a valid email.</span>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <label for="cellNumber" class="form-label">Cell Number</label>
+    <input id="cellNumber" type="tel" formControlName="cellNumber" class="form-control"
+           [class.is-invalid]="guardianForm.get('cellNumber')?.invalid && guardianForm.get('cellNumber')?.touched">
+    <div *ngIf="guardianForm.get('cellNumber')?.invalid && guardianForm.get('cellNumber')?.touched" class="invalid-feedback">
+      <span *ngIf="guardianForm.get('cellNumber')?.errors?.['required']">Cell Number is required.</span>
+      <span *ngIf="guardianForm.get('cellNumber')?.errors?.['pattern']">Enter a valid cell number.</span>
+    </div>
+  </div>
+</form>

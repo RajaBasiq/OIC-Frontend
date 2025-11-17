@@ -1,0 +1,18 @@
+form {
+  max-width: 480px;
+  margin: 2rem auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+input.form-control {
+  border-radius: 0.25rem;
+  font-size: 1rem;
+}
+
+label {
+  font-weight: 500;
+}
+
+button[type="submit"] {
+  margin-top: 1rem;
+}

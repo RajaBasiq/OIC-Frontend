@@ -1,0 +1,101 @@
+<div class="container-fluid py-4">
+      <div class="card shadow-lg rounded-xl">
+        <div class="card-body p-5">
+          <h4 class="card-title text-center text-primary mb-4 font-semibold">Education History</h4>
+          <p class="text-center text-muted mb-4">You can add multiple educational records.</p>
+
+          <form [formGroup]="educationForm" class="row g-4">
+            
+            <div formArrayName="educations">
+              <!-- Iterate over the FormArray to render individual education cards -->
+              @for (educationGroup of educations.controls; track $index) {
+                <div [formGroupName]="$index" class="col-12 mb-4 p-4 border rounded-lg bg-light relative">
+                  <!-- Delete button is now always visible on every group -->
+                  <button type="button" 
+                    class="btn btn-sm btn-danger position-absolute top-0 end-0 mt-3 me-3" 
+                    (click)="removeEducation($index)">
+                    <i class="bi bi-x-lg"></i> Remove
+                  </button>
+                  
+                  <h6 class="mb-3 text-secondary">Record #{{ $index + 1 }}</h6>
+
+                  <!-- Row 1: Degree Name, Institute -->
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label class="form-label font-medium">Degree Name</label>
+                      <input type="text" formControlName="degreeName" class="form-control" 
+                             [class.is-invalid]="educationGroup.get('degreeName')?.invalid && educationGroup.get('degreeName')?.touched">
+                      @if (educationGroup.get('degreeName')?.errors?.['required']) {
+                        <div class="invalid-feedback">Degree Name is required.</div>
+                      }
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label font-medium">Institute / School</label>
+                      <input type="text" formControlName="institute" class="form-control"
+                             [class.is-invalid]="educationGroup.get('institute')?.invalid && educationGroup.get('institute')?.touched">
+                      @if (educationGroup.get('institute')?.errors?.['required']) {
+                        <div class="invalid-feedback">Institute is required.</div>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Row 2: Starting Year, Ongoing Checkbox, Ending Year -->
+                  <div class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                      <label class="form-label font-medium">Start Year</label>
+                      <input type="number" formControlName="startingYear" class="form-control" 
+                             [class.is-invalid]="educationGroup.get('startingYear')?.invalid && educationGroup.get('startingYear')?.touched">
+                      @if (educationGroup.get('startingYear')?.errors?.['required']) {
+                        <div class="invalid-feedback">Start Year is required.</div>
+                      }
+                    </div>
+                    
+                    <div class="col-md-3 d-flex align-items-center">
+                      <div class="form-check pt-4">
+                        <input type="checkbox" formControlName="ongoing" class="form-check-input" id="ongoing-{{$index}}">
+                        <label class="form-check-label" for="ongoing-{{$index}}">Ongoing</label>
+                      </div>
+                    </div>
+
+                    <!-- Ending Year Field (Hidden if Ongoing is true) -->
+                    <div class="col-md-3">
+                      <label class="form-label font-medium">End Year</label>
+                      <input type="number" formControlName="endingYear" class="form-control"
+                             [attr.disabled]="educationGroup.value.ongoing ? true : null"
+                             [class.bg-light]="educationGroup.value.ongoing"
+                             [class.is-invalid]="educationGroup.get('endingYear')?.invalid && educationGroup.get('endingYear')?.touched">
+                      @if (educationGroup.get('endingYear')?.errors?.['required'] && !educationGroup.value.ongoing) {
+                        <div class="invalid-feedback">End Year is required.</div>
+                      }
+                    </div>
+
+                    <div class="col-md-3">
+                      <label class="form-label font-medium">Result %</label>
+                      <input type="number" formControlName="resultPercentage" class="form-control"
+                             [class.is-invalid]="educationGroup.get('resultPercentage')?.invalid && educationGroup.get('resultPercentage')?.touched">
+                      @if (educationGroup.get('resultPercentage')?.errors?.['required']) {
+                        <div class="invalid-feedback">Result is required.</div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- Add New Record Button -->
+            <div class="col-12 mt-3">
+              <button type="button" class="btn btn-outline-primary w-100 rounded-pill" (click)="addEducation()">
+                <i class="bi bi-plus-lg"></i> Add Another Education
+              </button>
+            </div>
+
+            <!-- Summary/Action Button (Optional - typically handled by parent) -->
+            <div class="col-12 mt-4 text-center">
+              <button type="button" class="btn btn-success px-5" (click)="validateAndContinue()">
+                Save Education Records
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>

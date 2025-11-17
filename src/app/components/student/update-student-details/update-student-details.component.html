@@ -1,0 +1,129 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="container mt-4">
+
+  <!-- Student Info -->
+  <fieldset class="border rounded p-3 mb-4">
+    <legend class="w-auto px-2">Student Info</legend>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">First Name:</label>
+        <input class="form-control" formControlName="firstName">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Last Name:</label>
+        <input class="form-control" formControlName="lastName">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Gender:</label>
+        <input class="form-control" formControlName="gender">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">DOB:</label>
+        <input class="form-control" formControlName="dateOfBirth" type="date">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Email:</label>
+        <input class="form-control" formControlName="email" type="email">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Blood Group:</label>
+        <input class="form-control" formControlName="bloodGroup">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Cell Number:</label>
+        <input class="form-control" formControlName="cellNumber">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Guardian Info -->
+  <fieldset class="border rounded p-3 mb-4">
+    <legend class="w-auto px-2">Guardian Info</legend>
+    <div formGroupName="guardian" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">First Name:</label>
+        <input class="form-control" formControlName="firstName">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Last Name:</label>
+        <input class="form-control" formControlName="lastName">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Relationship:</label>
+        <input class="form-control" formControlName="relationship">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Email:</label>
+        <input class="form-control" formControlName="email" type="email">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Cell Number:</label>
+        <input class="form-control" formControlName="cellNumber">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Educations -->
+  <fieldset class="border rounded p-3 mb-4">
+    <legend class="w-auto px-2">Educations</legend>
+    <div formArrayName="educations">
+      <div *ngFor="let edu of educations.controls; let i = index" [formGroupName]="i"
+        class="row g-3 mb-2 align-items-end edu-row">
+        <div class="col-md-3">
+          <label class="form-label">Degree Name:</label>
+          <input class="form-control" formControlName="degreeName">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Start Year:</label>
+          <input class="form-control" formControlName="startingYear" type="number">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">End Year:</label>
+          <input class="form-control" formControlName="endingYear" type="number">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Institute:</label>
+          <input class="form-control" formControlName="institute">
+        </div>
+        <div class="col-md-1">
+          <label class="form-label">% Result:</label>
+          <input class="form-control" formControlName="resultPercentage" type="number">
+        </div>
+        <div class="col-md-1 form-check-item">
+          <label class="form-label">Ongoing:</label>
+          <input class="form-check-input mt-2" formControlName="ongoing" type="checkbox">
+        </div>
+        <div class="col-md-1">
+          <button type="button" class="btn btn-danger btn-sm" (click)="removeEducation(i)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-sm mb-2" (click)="addEducation()">
+        <i class="bi bi-plus-circle"></i> Add Education
+      </button>
+    </div>
+  </fieldset>
+
+  <!-- Hostel Selection -->
+  <fieldset class="border rounded p-3 mb-4">
+    <legend class="w-auto px-2">Hostel Selection</legend>
+    <select class="form-select" [compareWith]="compareHostels" formControlName="hostel">
+      <option [ngValue]="null">None</option>
+      <option *ngFor="let hostel of hostels" [ngValue]="hostel">{{ hostel.name }}</option>
+    </select>
+  </fieldset>
+
+  <!-- Libraries Selection -->
+  <fieldset class="border rounded p-3 mb-4">
+    <legend class="w-auto px-2">Libraries Selection</legend>
+    <select class="form-select" [compareWith]="compareLibraries" formControlName="libraries" multiple>
+      <option *ngFor="let library of libraries" [ngValue]="library">{{ library.name }}</option>
+    </select>
+    <div class="form-text">Hold Ctrl or Cmd to select multiple.</div>
+  </fieldset>
+
+  <div class="d-flex justify-content-end">
+    <button type="submit" class="btn btn-success" [disabled]="form.invalid">Save Changes</button>
+  </div>
+</form>

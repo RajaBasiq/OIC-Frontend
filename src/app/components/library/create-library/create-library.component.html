@@ -1,0 +1,33 @@
+<app-message [message]="message" [priority]="priority"></app-message>
+<div *ngIf="loader">Loading...</div>
+<form [formGroup]="libraryForm" (ngSubmit)="onSubmit()" class="p-4 rounded bg-light shadow-sm">
+  <div class="mb-3">
+    <label for="name" class="form-label">Library Name</label>
+    <input type="text" id="name" class="form-control" formControlName="name" placeholder="Enter library name">
+    <div *ngIf="libraryForm.get('name')?.touched && libraryForm.get('name')?.invalid" class="text-danger mt-1">
+      Name is required.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="address" class="form-label">Address</label>
+    <input type="text" id="address" class="form-control" formControlName="address" placeholder="Enter address">
+    <div *ngIf="libraryForm.get('address')?.touched && libraryForm.get('address')?.invalid" class="text-danger mt-1">
+      Address is required.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="phoneNumber" class="form-label">Phone Number</label>
+    <input type="text" id="phoneNumber" class="form-control" formControlName="phoneNumber" placeholder="Enter phone number">
+    <div *ngIf="libraryForm.get('phoneNumber')?.touched && libraryForm.get('phoneNumber')?.invalid" class="text-danger mt-1">
+      Valid phone number is required.
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="librarianName" class="form-label">Librarian Name</label>
+    <input type="text" id="librarianName" class="form-control" formControlName="librarianName" placeholder="Enter librarian name">
+    <div *ngIf="libraryForm.get('librarianName')?.touched && libraryForm.get('librarianName')?.invalid" class="text-danger mt-1">
+      Librarian name is required.
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary w-100" [disabled]="!libraryForm.valid">Create Library</button>
+</form>
