@@ -29,5 +29,6 @@
       Librarian name is required.
     </div>
   </div>
-  <button type="submit" class="btn btn-primary w-100" [disabled]="!libraryForm.valid">Create Library</button>
+  <button type="submit" class="btn btn-primary w-100" 
+  [disabled]="!libraryForm.valid|| submitting">{{ submitting ? loadingText : buttonText }}</button>
 </form>

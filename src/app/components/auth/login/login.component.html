@@ -1,0 +1,33 @@
+<div class="login-container">
+
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+    <div class="mb-3">
+      <label>Username</label>
+      <input type="Username" class="form-control" formControlName="Username">
+      <small class="text-danger" *ngIf="loginForm.get('Username')?.touched && loginForm.get('Username')?.invalid">
+        Enter a valid Username.
+      </small>
+    </div>
+
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" class="form-control" formControlName="password">
+      <small class="text-danger" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+        Password is required.
+      </small>
+    </div>
+
+    <div class="text-danger mb-2" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <button class="btn btn-primary w-100" [disabled]="loading || loginForm.invalid">
+      <span *ngIf="!loading">Login</span>
+      <span *ngIf="loading">Logging in...</span>
+    </button>
+  </form>
+
+</div>

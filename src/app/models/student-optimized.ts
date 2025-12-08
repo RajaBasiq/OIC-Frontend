@@ -1,5 +1,5 @@
 export interface StudentOptimized {
-  StudentID: number;
+  Id: number;
   FirstName: string;
   LastName: string;
   Gender: string;

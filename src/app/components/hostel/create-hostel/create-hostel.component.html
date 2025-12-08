@@ -37,6 +37,6 @@
     </div>
   </div>
   <button type="submit" class="btn btn-primary w-100" [disabled]="!hostelForm.valid || submitting">
-    {{ submitting ? 'Creating...' : 'Create Hostel' }}
+    {{ submitting ? loadingText : buttonText }}
   </button>
 </form>

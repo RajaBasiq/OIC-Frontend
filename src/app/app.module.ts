@@ -11,7 +11,7 @@ import { LibraryInfoComponent } from './components/library-info/library-info.com
 import { HostelInfoComponent } from './components/hostel-info/hostel-info.component';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { ReactiveFormsModule } from '@angular/forms'; 
+import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { ListViewComponent } from './components/list-view/list-view.component';
 import { StudentListViewComponent } from './components/student-list-view/student-list-view.component';
@@ -23,7 +23,11 @@ import { SharedModule } from './shared/shared.module';
 import { RouterModule } from '@angular/router';
 import { CoreModule } from './core/core.module';
 import { UpdateStudentDetailsComponent } from './components/student/update-student-details/update-student-details.component';
-
+import { LoginComponent } from './components/auth/login/login.component';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { LogoutComponent } from './components/auth/logout/logout.component';
+import { UnauthorizedComponent } from './components/unauthorized/unauthorized.component';
 
 @NgModule({
   declarations: [
@@ -42,7 +46,10 @@ import { UpdateStudentDetailsComponent } from './components/student/update-stude
     CreateHostelComponent,
     LibraryListViewComponent,
     HostelListViewComponent,
-    UpdateStudentDetailsComponent
+    UpdateStudentDetailsComponent,
+    LoginComponent,
+    LogoutComponent,
+    UnauthorizedComponent,
   ],
   imports: [
     BrowserModule,
@@ -51,9 +58,14 @@ import { UpdateStudentDetailsComponent } from './components/student/update-stude
     SharedModule,
     CoreModule,
     RouterModule,
-    HttpClientModule 
+    HttpClientModule
   ],
   providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    },
     provideClientHydration()
   ],
   bootstrap: [AppComponent]

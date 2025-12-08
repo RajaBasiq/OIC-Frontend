@@ -31,7 +31,7 @@ export class StudentInfoComponent implements OnInit, OnboardingWorkflow {
   }
   createForm(): void {
     this.studentForm = this.fb.group({
-      id: [null],
+      id: [0],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       gender: ['', [Validators.required,genderValidator]],

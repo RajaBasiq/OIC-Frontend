@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HostelService } from '../../../service/hostel-service';
 import { HostelInfo } from '../../../models/hostel-info';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute,Router } from '@angular/router';
 import { MESSAGE_PRIORITY } from '../../../constants/constant';
 
 @Component({
@@ -17,11 +17,14 @@ export class CreateHostelComponent implements OnInit {
   submitting: boolean = false;
   loading: boolean = false;
   hostelId: string | null = null;
+  buttonText:string="Create Hostel";
+  loadingText:string="Creating..."
 
   constructor(
     private fb: FormBuilder,
     private hostelService: HostelService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {
     this.hostelForm = this.fb.group({
       name: ['', Validators.required],
@@ -37,6 +40,8 @@ export class CreateHostelComponent implements OnInit {
     this.hostelId = this.route.snapshot.paramMap.get('id');
     if (this.hostelId) {
       this.loading = true;
+      this.buttonText="Update Hostel";
+      this.loadingText="Updating...";
       this.hostelService.getById(+this.hostelId).subscribe({
         next: (data: HostelInfo) => {
           this.hostelForm.patchValue(data);
@@ -70,6 +75,7 @@ export class CreateHostelComponent implements OnInit {
           this.message = 'Hostel updated successfully!';
           this.priority = MESSAGE_PRIORITY.SUCCESS;
           this.submitting = false;
+          this.router.navigate(['/hostels']);
         },
         error: () => {
           this.message = 'Failed to update hostel. Please try again.';
@@ -85,6 +91,7 @@ export class CreateHostelComponent implements OnInit {
           this.priority = MESSAGE_PRIORITY.SUCCESS;
           this.hostelForm.reset();
           this.submitting = false;
+          this.router.navigate(['/hostels']);
         },
         error: () => {
           this.message = 'Failed to create hostel. Please try again.';

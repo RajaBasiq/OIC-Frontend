@@ -1,4 +1,3 @@
-<p>hostel-info works!</p>
 <div class="container-fluid py-4">
   <div class="card shadow-sm">
     <div class="card-body">
@@ -9,10 +8,10 @@
           *ngFor="let hostel of hostels" 
           type="button" 
           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
-          [class.active]="selectedHostel?.id === hostel.id"
+          [class.active]="selectedHostel.id === hostel.id"
           (click)="selectHostel(hostel)">
           {{ hostel.name }}
-          <i class="bi bi-check-circle-fill" *ngIf="selectedHostel?.id === hostel.id"></i>
+          <i class="bi bi-check-circle-fill" *ngIf="selectedHostel.id === hostel.id"></i>
         </button>
       </div>
       

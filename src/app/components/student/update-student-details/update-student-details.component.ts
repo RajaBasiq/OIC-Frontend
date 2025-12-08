@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute,Router } from '@angular/router';
 import { StudentService } from '../../../service/student-service';
 import { StudentDetails } from '../../../models/student-details';
 import { HostelInfo } from '../../../models/hostel-info';
@@ -24,6 +24,7 @@ export class UpdateStudentDetailsComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
+    private router: Router,
     private studentService: StudentService,
     private hostelService: HostelService,
     private libraryService: LibraryService
@@ -136,8 +137,15 @@ export class UpdateStudentDetailsComponent implements OnInit {
       const updated = this.form.getRawValue();
 
       this.studentService.UpdateStudentDetails(updated).subscribe({
-        next: () => console.log('Student details updated successfully'),
-        error: err => console.error('Update failed', err)
+        next: () => 
+          {
+            console.log('Student details updated successfully')
+            this.router.navigate(['/students']);
+          },
+        error: err => 
+          {
+            console.error('Update failed', err)
+          }
       });
     }
   }

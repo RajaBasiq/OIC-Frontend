@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LibraryService } from '../../../service/library-service';
 import { LibraryInfo } from '../../../models/library-info';
 import { MESSAGE_PRIORITY } from '../../../constants/constant';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute,Router } from '@angular/router';
 
 @Component({
   selector: 'app-create-library',
@@ -17,11 +17,15 @@ export class CreateLibraryComponent implements OnInit {
   loader = false;
   isEdit = false;
   libraryId: string | null = null;
+  buttonText:string="Create Library";
+  loadingText:string="Creating..."
+  submitting: boolean = false;
 
   constructor(
     private fb: FormBuilder,
     private libraryService: LibraryService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {
     this.libraryForm = this.fb.group({
       name: ['', Validators.required],
@@ -37,6 +41,8 @@ export class CreateLibraryComponent implements OnInit {
     if (this.libraryId) {
       this.isEdit = true;
       this.loader = true;
+      this.buttonText="Update Library";
+      this.loadingText="Updating...";
       this.libraryService.getById(+this.libraryId).subscribe({
         next: (data: LibraryInfo) => {
           this.libraryForm.patchValue(data);
@@ -52,9 +58,11 @@ export class CreateLibraryComponent implements OnInit {
   }
 
   onSubmit() {
+    this.submitting = true;
     if (this.libraryForm.invalid) {
       this.message = 'Validation failed';
       this.priority = MESSAGE_PRIORITY.ERROR;
+      this.submitting = false;
       return;
     }
 
@@ -69,11 +77,14 @@ export class CreateLibraryComponent implements OnInit {
           this.message = 'Library updated successfully!';
           this.priority = MESSAGE_PRIORITY.SUCCESS;
           this.loader = false;
+          this.submitting = false;
+          this.router.navigate(['/libraries']);
         },
         error: () => {
           this.message = 'Failed to update library. Please try again.';
           this.priority = MESSAGE_PRIORITY.ERROR;
           this.loader = false;
+          this.submitting = false;
         }
       });
     } else {
@@ -84,11 +95,15 @@ export class CreateLibraryComponent implements OnInit {
           this.priority = MESSAGE_PRIORITY.SUCCESS;
           this.libraryForm.reset();
           this.loader = false;
+          this.submitting = false;
+          this.router.navigate(['/libraries']);
+
         },
         error: () => {
           this.message = 'Failed to create library. Please try again.';
           this.priority = MESSAGE_PRIORITY.ERROR;
           this.loader = false;
+          this.submitting = false;
         }
       });
     }

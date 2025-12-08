@@ -15,6 +15,7 @@ import { StudentService } from '../../service/student-service';
 export class OICFlowComponent implements AfterViewInit {
   currentStep = 0;
   currentWorkflow!: any;
+
   @ViewChild(StudentInfoComponent) studentInfoComponent!: StudentInfoComponent;
   @ViewChild('container', { read: ViewContainerRef }) container!: ViewContainerRef;
 
@@ -46,23 +47,22 @@ export class OICFlowComponent implements AfterViewInit {
     {
       if ((this.currentWorkflow.instance as OnboardingWorkflow).validateAndContinue()) {
         this.model = (this.currentWorkflow.instance as OnboardingWorkflow).MapToModel(this.model, null);
-        if (this.currentStep < this.workflowSteps.length - 1) {
-          this.currentStep++;
+        this.currentStep++;
+        if (this.currentStep < this.workflowSteps.length) {
           const currentWorkflow = this.workflowSteps[this.currentStep];
           const currentComponent = GetComponentByName(currentWorkflow.componentKey);
           this.renderDynamicComponent(currentComponent);
         }
       }
-      if (this.currentStep === this.workflowSteps.length - 1) {
+      if (this.currentStep >= this.workflowSteps.length) {
       console.log('Final Model:', this.model);
       this.studentService.OnBoardStudent(this.model).subscribe(data => {
         console.log('Onboarded student:', data);
+        this.reset();
       });
     }
     }
-
   }
-
   back(): void {
     if (this.currentStep > 0) 
     {
@@ -80,4 +80,8 @@ export class OICFlowComponent implements AfterViewInit {
       const currentComponent = GetComponentByName(currentWorkflow.componentKey);
       this.renderDynamicComponent(currentComponent);
   }
+  reset() :void{
+    this.currentStep=0;
+    this.ngAfterViewInit();
+}
 }
